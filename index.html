@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SchulterLang – Dein 5-Sterne Friseur in Mödling</title>
+  <meta name="description" content="SchulterLang – Dein Friseur in Mödling für Damen, Herren und Kinder. Mit Stil, Herz und 5 Sternen auf Google. Online Termin buchen!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+ 
+    /* ===== TOKENS ===== */
+    :root {
+      --bg:           #0A0907;
+      --surface:      #131110;
+      --card:         #1C1916;
+      --card-hover:   #221F1A;
+      --border:       #2A2620;
+      --border-light: #3A352C;
+ 
+      --gold:         #C9A547;
+      --gold-dim:     #8B7230;
+      --gold-bg:      rgba(201, 165, 71, 0.10);
+      --gold-glow:    rgba(201, 165, 71, 0.28);
+ 
+      --text:         #EDE5D6;
+      --text-muted:   #7C7568;
+      --text-dim:     #46413A;
+ 
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 22px;
+      --r-xl: 32px;
+ 
+      --shadow-card:     0 4px 24px rgba(0,0,0,.35), 0 1px 4px rgba(0,0,0,.5);
+      --shadow-elevated: 0 10px 48px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.4);
+      --ease: cubic-bezier(.4,0,.2,1);
+      --t: .25s;
+    }
+ 
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+ 
+    /* ===== TYPOGRAPHY ===== */
+    h1,h2,h3,h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -.02em;
+    }
+    .label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 14px;
+    }
+ 
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: var(--r-md);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: .025em;
+      transition: all var(--t) var(--ease);
+      border: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #0A0907;
+      box-shadow: 0 4px 20px var(--gold-glow);
+    }
+    .btn-primary:hover {
+      background: #D4B358;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 30px var(--gold-glow);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border-light);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--gold);
+      padding: 12px 18px;
+    }
+    .btn-ghost:hover { background: var(--gold-bg); border-radius: var(--r-md); }
+ 
+    /* ===== NAVBAR ===== */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 200;
+      padding: 22px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background .4s ease, padding .3s ease, border-color .4s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .nav.stuck {
+      background: rgba(10,9,7,.93);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      padding: 14px 60px;
+      border-bottom-color: var(--border);
+    }
+    .nav-logo { display: flex; flex-direction: column; gap: 2px; }
+    .nav-logo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: .08em;
+      color: var(--text);
+    }
+    .nav-logo-sub {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: .04em;
+      transition: color var(--t);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-end {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-phone {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color var(--t);
+    }
+    .nav-phone:hover { color: var(--text); }
+    .nav-burger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      padding: 4px;
+    }
+    /* Mobile nav drawer */
+    .nav-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 190;
+      background: var(--bg);
+      padding: 100px 40px 60px;
+    }
+    .nav-drawer.open { display: flex; }
+    .nav-drawer a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--text);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color var(--t);
+    }
+    .nav-drawer a:hover { color: var(--gold); }
+ 
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 130px 56px 80px 80px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .hero-kicker-line { width: 32px; height: 1px; background: var(--gold); }
+    .hero-kicker-text {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(54px, 5.5vw, 88px);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -.025em;
+      color: var(--text);
+    }
+    .hero-h1-italic {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 400px;
+      margin: 28px 0 44px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 56px;
+    }
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-stars { color: var(--gold); font-size: 18px; letter-spacing: 2px; }
+    .hero-proof-text { display: flex; flex-direction: column; gap: 2px; }
+    .hero-proof-main { font-size: 15px; font-weight: 600; color: var(--text); }
+    .hero-proof-sub { font-size: 12px; color: var(--text-muted); }
+ 
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--bg) 0%, transparent 22%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      filter: saturate(.65) brightness(.7);
+      transition: transform 10s ease;
+    }
+    .hero:hover .hero-img { transform: scale(1.04); }
+    .hero-badge {
+      position: absolute;
+      bottom: 72px;
+      left: -20px;
+      z-index: 10;
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--r-xl);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-elevated);
+    }
+    .hero-badge-emoji { font-size: 26px; line-height: 1; }
+    .hero-badge-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--gold);
+    }
+    .hero-badge-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+ 
+    /* ===== STATS ===== */
+    .stats-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 80px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 36px 32px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:first-child { padding-left: 0; }
+    .stat-item:last-child { border-right: none; }
+    .stat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--gold-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1;
+    }
+    .stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+ 
+    /* ===== LAYOUT HELPERS ===== */
+    .section {
+      padding: 110px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-full {
+      padding: 110px 80px;
+    }
+    .section-header { margin-bottom: 60px; }
+    .section-title { font-size: clamp(34px, 3.8vw, 58px); color: var(--text); margin-bottom: 16px; }
+    .section-desc { font-size: 15.5px; color: var(--text-muted); max-width: 520px; line-height: 1.75; font-weight: 300; }
+ 
+    /* ===== SERVICES ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .srv-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 36px 26px;
+      transition: all var(--t) var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+    .srv-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--t) var(--ease);
+    }
+    .srv-card:hover {
+      background: var(--card-hover);
+      border-color: var(--border-light);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-elevated);
+    }
+    .srv-card:hover::after { transform: scaleX(1); }
+    .srv-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--gold-bg);
+      border-radius: var(--r-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      margin-bottom: 22px;
+    }
+    .srv-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .srv-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; font-weight: 300; }
+    .srv-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gold);
+      margin-top: 18px;
+      letter-spacing: .04em;
+      transition: gap var(--t);
+    }
+    .srv-card:hover .srv-link { gap: 9px; }
+ 
+    /* ===== PRICING ===== */
+    .pricing-wrap {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-row {
+      display: flex;
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 5px;
+      max-width: fit-content;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 11px 26px;
+      border-radius: var(--r-md);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      transition: all var(--t) var(--ease);
+      letter-spacing: .025em;
+    }
+    .tab-btn.active { background: var(--gold); color: #0A0907; }
+    .tab-btn:not(.active):hover { color: var(--text); background: var(--card-hover); }
+    .price-panel { display: none; }
+    .price-panel.active { display: block; }
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 740px;
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 17px 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      transition: border-color var(--t);
+    }
+    .price-row:hover { border-color: var(--border-light); }
+    .price-name { font-size: 13.5px; color: var(--text); font-weight: 400; }
+    .price-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--gold);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pricing-note { font-size: 12px; color: var(--text-dim); margin-top: 24px; line-height: 1.65; }
+ 
+    /* ===== GALLERY ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 260px 260px;
+      gap: 14px;
+    }
+    .g-item {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      position: relative;
+    }
+    .g-item:first-child {
+      grid-column: 1 / 3;
+      grid-row: 1 / 3;
+    }
+    .g-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.75) brightness(.78);
+      transition: transform .6s ease, filter .35s ease;
+    }
+    .g-item:hover img {
+      transform: scale(1.06);
+      filter: saturate(.95) brightness(.88);
+    }
+ 
+    /* ===== ABOUT ===== */
+    .about-wrap {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 90px;
+      align-items: center;
+    }
+    .about-imgs { position: relative; }
+    .about-img-main {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-radius: var(--r-xl);
+      filter: saturate(.7) brightness(.75);
+    }
+    .about-img-float {
+      position: absolute;
+      width: 200px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: var(--r-lg);
+      bottom: -28px;
+      left: -28px;
+      border: 4px solid var(--bg);
+      box-shadow: var(--shadow-elevated);
+      filter: saturate(.75) brightness(.75);
+    }
+    .about-body {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 18px;
+    }
+    .check-list { display: flex; flex-direction: column; gap: 14px; margin: 30px 0 36px; }
+    .check-item { display: flex; align-items: flex-start; gap: 12px; }
+    .check-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--gold-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .check-text { font-size: 14px; color: var(--text-muted); line-height: 1.6; font-weight: 300; }
+    .check-text strong { color: var(--text); font-weight: 500; }
+ 
+    /* ===== BEFORE / AFTER ===== */
+    .ba-section {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .ba-item { position: relative; }
+    .ba-item img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: var(--r-xl);
+      filter: saturate(.7) brightness(.78);
+      transition: filter .3s ease;
+    }
+    .ba-item:hover img { filter: saturate(.9) brightness(.85); }
+    .ba-pill {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      background: rgba(10,9,7,.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 7px 15px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+ 
+    /* ===== VOUCHER CTA ===== */
+    .voucher-section {
+      background: linear-gradient(140deg, var(--card) 0%, #211D12 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .voucher-inner {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .voucher-emoji { font-size: 48px; display: block; margin-bottom: 22px; }
+    .voucher-title { font-size: clamp(30px, 3.5vw, 52px); color: var(--text); margin-bottom: 16px; }
+    .voucher-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+ 
+    /* ===== CONTACT ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .c-block { margin-bottom: 36px; }
+    .c-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .c-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .c-val a { transition: color var(--t); }
+    .c-val a:hover { color: var(--gold); }
+    .hours-list { display: flex; flex-direction: column; gap: 6px; }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: var(--r-sm);
+      font-size: 13.5px;
+    }
+    .hours-row.open { background: var(--card); color: var(--text); }
+    .hours-row.closed { color: var(--text-dim); }
+    .hours-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 300;
+    }
+    .map-frame {
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      height: 420px;
+      border: 1px solid var(--border);
+    }
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(1) invert(.88) contrast(.88) brightness(.75);
+    }
+ 
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 56px 80px 32px;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .footer-logo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: .07em;
+      margin-bottom: 8px;
+    }
+    .footer-tagline {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 240px;
+      line-height: 1.6;
+    }
+    .footer-cols { display: flex; gap: 56px; }
+    .footer-col {}
+    .footer-col-title {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { font-size: 13px; color: var(--text-muted); transition: color var(--t); }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy { font-size: 12px; color: var(--text-dim); }
+    .footer-legal { display: flex; gap: 22px; }
+    .footer-legal a { font-size: 12px; color: var(--text-dim); transition: color var(--t); }
+    .footer-legal a:hover { color: var(--text-muted); }
+ 
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+ 
+    /* ===== DECORATIVE DIVIDER ===== */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 80px;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .divider-line { flex: 1; height: 1px; background: var(--border); }
+    .divider-symbol {
+      font-size: 18px;
+      color: var(--gold);
+      opacity: .5;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+    }
+ 
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1100px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav { padding: 20px 40px; }
+      .nav.stuck { padding: 13px 40px; }
+      .section { padding: 90px 40px; }
+      .section-full { padding: 90px 40px; }
+      .footer { padding: 48px 40px 28px; }
+      .stats-inner { padding: 0 40px; }
+      .gallery-grid { grid-template-rows: 220px 220px; }
+    }
+ 
+    @media (max-width: 860px) {
+      .nav-links, .nav-phone, .nav-end .btn { display: none; }
+      .nav-burger { display: block; }
+      .nav { padding: 18px 24px; }
+      .nav.stuck { padding: 12px 24px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 130px 28px 70px; }
+      .stats-inner { grid-template-columns: 1fr; padding: 0 24px; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); padding: 22px 0; }
+      .stat-item:last-child { border-bottom: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-img-float { display: none; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .g-item:first-child { grid-column: 1; grid-row: 1; }
+      .g-item img { height: 200px; }
+      .ba-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .section, .section-full { padding: 70px 24px; }
+      .stats-bar .stats-inner { gap: 0; }
+      .footer { padding: 40px 24px 24px; }
+      .footer-top { flex-direction: column; gap: 36px; }
+      .footer-cols { flex-wrap: wrap; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 14px; text-align: center; }
+      .tab-row { max-width: 100%; }
+      .price-grid { grid-template-columns: 1fr; }
+      .divider { padding: 40px 24px; }
+    }
+ 
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+ 
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo" aria-label="SchulterLang Startseite">
+    <span class="nav-logo-name">SchulterLang</span>
+    <span class="nav-logo-sub">Friseur · Mödling</span>
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="#salon">Salon</a></li>
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#preise">Preise</a></li>
+    <li><a href="#gutschein">Gutschein</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <div class="nav-end">
+    <a href="tel:+436609601039" class="nav-phone">0660 960 10 39</a>
+    <a href="https://www.eTermin.net/schulterlang" target="_blank" rel="noopener" class="btn btn-primary" style="padding:10px 20px;font-size:12.5px;">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="2.5" width="11" height="10" rx="1.5"/><line x1="4.5" y1="1" x2="4.5" y2="4"/><line x1="9.5" y1="1" x2="9.5" y2="4"/><line x1="1.5" y1="6" x2="12.5" y2="6"/></svg>
+      Termin buchen
+    </a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Menü">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>
+    </svg>
+  </button>
+</nav>
+ 
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="navDrawer">
+  <a href="#" onclick="closeDrawer()">Home</a>
+  <a href="#salon" onclick="closeDrawer()">Salon</a>
+  <a href="#leistungen" onclick="closeDrawer()">Leistungen</a>
+  <a href="#preise" onclick="closeDrawer()">Preise</a>
+  <a href="#gutschein" onclick="closeDrawer()">Gutschein</a>
+  <a href="#kontakt" onclick="closeDrawer()">Kontakt</a>
+  <a href="https://www.eTermin.net/schulterlang" target="_blank" rel="noopener" style="color:var(--gold);margin-top:16px;">Online Termin buchen →</a>
+</div>
+ 
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero" aria-label="Willkommen bei SchulterLang">
+  <div class="hero-left reveal">
+    <div class="hero-kicker">
+      <div class="hero-kicker-line"></div>
+      <span class="hero-kicker-text">Friseur in Mödling · Babenbergergasse 24</span>
+    </div>
+    <h1 class="hero-h1">Dein Friseur</h1>
+    <h1 class="hero-h1 hero-h1-italic">in Mödling.</h1>
+    <p class="hero-sub">
+      Für Damen, Herren &amp; Kinder. Mit Stil, Herz und 5 Sternen auf Google.
+      4&#8209;Sterne&#8209;Qualität zum 3&#8209;Sterne&#8209;Preis – ohne böse Überraschungen.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://www.eTermin.net/schulterlang" target="_blank" rel="noopener" class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="2" width="12" height="11" rx="2"/><line x1="4.5" y1=".5" x2="4.5" y2="3.5"/><line x1="10.5" y1=".5" x2="10.5" y2="3.5"/><line x1="1.5" y1="6" x2="13.5" y2="6"/></svg>
+        Jetzt Termin buchen
+      </a>
+      <a href="#preise" class="btn btn-outline">
+        Preise ansehen
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.7"><line x1="2" y1="6.5" x2="11" y2="6.5"/><polyline points="7.5,3 11,6.5 7.5,10"/></svg>
+      </a>
+      <a href="https://wa.me/436609601039" target="_blank" rel="noopener" class="btn btn-ghost">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="currentColor"><path d="M7.5 0A7.5 7.5 0 0 0 1.37 11.4L0 15l3.73-.97A7.5 7.5 0 1 0 7.5 0Zm0 1.36a6.14 6.14 0 1 1-3.48 11.2l-.24-.15-2.22.58.59-2.17-.17-.27A6.14 6.14 0 0 1 7.5 1.36Zm-2.6 3.1c-.17 0-.44.06-.67.32-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.77 2.71 4.27 3.69.6.23 1.06.37 1.42.47.6.17 1.14.14 1.57.09.48-.06 1.48-.6 1.69-1.19.2-.58.2-1.08.14-1.19-.06-.1-.23-.17-.48-.3-.25-.12-1.48-.73-1.71-.82-.23-.08-.4-.12-.56.13-.17.25-.64.82-.78.98-.15.17-.3.19-.54.06-.25-.12-1.05-.39-2-1.23a7.5 7.5 0 0 1-1.38-1.71c-.15-.25-.02-.38.11-.5.12-.12.25-.3.38-.46.12-.16.16-.25.24-.42.08-.17.04-.32-.02-.45-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43L5 4.46Z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <div class="hero-proof">
+      <div class="hero-stars">★★★★★</div>
+      <div class="hero-proof-text">
+        <span class="hero-proof-main">5,0 von 5 Sternen</span>
+        <span class="hero-proof-sub">auf Google bewertet</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img
+      src="https://schulterlang.com/wp-content/uploads/2025/09/IMG_8841-scaled.jpg"
+      alt="SchulterLang Salon Atmosphäre"
+      class="hero-img"
+      loading="eager"
+    >
+    <div class="hero-badge">
+      <span class="hero-badge-emoji">✂️</span>
+      <div>
+        <div class="hero-badge-main">Kein Termin nötig</div>
+        <div class="hero-badge-sub">Walk-ins jederzeit willkommen</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════ STATS ═══════════════ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="10,2 12.5,7.5 18.5,8.2 14.2,12.2 15.4,18.2 10,15.2 4.6,18.2 5.8,12.2 1.5,8.2 7.5,7.5"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">5,0 ★</div>
+        <div class="stat-lbl">Bewertung auf Google</div>
+      </div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="9" r="7"/><polyline points="10,5 10,9 13,11"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">Di – Sa</div>
+        <div class="stat-lbl">täglich für dich geöffnet</div>
+      </div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2C6.7 2 4 4.7 4 8c0 5.3 6 10 6 10s6-4.7 6-10c0-3.3-2.7-6-6-6z"/><circle cx="10" cy="8" r="2"/></svg>
+      </div>
+      <div>
+        <div class="stat-num">100+</div>
+        <div class="stat-lbl">Parkplätze in 3 min Fußweg</div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section class="section" id="leistungen">
+  <div class="section-header reveal">
+    <span class="label">Unsere Leistungen</span>
+    <h2 class="section-title">Für jeden Stil,<br>jedes Alter.</h2>
+    <p class="section-desc">Von klassischen Schnitten bis hin zu modernen Colorationen – bei uns bist du in den besten Händen.</p>
+  </div>
+  <div class="services-grid">
+    <div class="srv-card reveal reveal-delay-1">
+      <div class="srv-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="8" r="5"/><path d="M3 20c0-5 3.6-8 8-8s8 3 8 8"/></svg>
+      </div>
+      <h3 class="srv-title">Damen</h3>
+      <p class="srv-desc">Waschen, Schneiden &amp; Föhnen. Colorationen, Strähnen und Haarpflegebehandlungen für jeden Haartyp.</p>
+      <a href="#preise" class="srv-link">Preise ansehen →</a>
+    </div>
+    <div class="srv-card reveal reveal-delay-2">
+      <div class="srv-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 2s-2 2.5-2 6 2.5 7 6 7 6-3.5 6-7-2-6-2-6"/><line x1="5" y1="16" x2="3" y2="21"/><line x1="17" y1="16" x2="19" y2="21"/><line x1="8" y1="21" x2="14" y2="21"/></svg>
+      </div>
+      <h3 class="srv-title">Herren</h3>
+      <p class="srv-desc">Professionelle Herrenschnitte – modern, klassisch oder edgy. Inkl. Waschen und Föhnen für ein perfektes Ergebnis.</p>
+      <a href="#preise" class="srv-link">Preise ansehen →</a>
+    </div>
+    <div class="srv-card reveal reveal-delay-3">
+      <div class="srv-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 19s.5-5 5-5 5 5 5 5"/><circle cx="11" cy="9" r="5"/></svg>
+      </div>
+      <h3 class="srv-title">Kinder</h3>
+      <p class="srv-desc">Haarschnitte für die Kleinen bis 12 Jahre – liebevoll, geduldig und mit Spaß. Eltern herzlich willkommen.</p>
+      <a href="#preise" class="srv-link">Preise ansehen →</a>
+    </div>
+    <div class="srv-card reveal reveal-delay-4">
+      <div class="srv-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="11" cy="8" rx="3" ry="4"/><path d="M8 14s0 3 3 3 3-3 3-3"/><path d="M5.5 17.5C4 15.5 3 13 3 10.5"/><path d="M16.5 17.5C18 15.5 19 13 19 10.5"/></svg>
+      </div>
+      <h3 class="srv-title">Augenservice</h3>
+      <p class="srv-desc">Brauenformen &amp; ‑färben, Wimpernfärben und Augen-Komplettservice – der perfekte Finishing Touch.</p>
+      <a href="#preise" class="srv-link">Preise ansehen →</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════ PRICING ═══════════════ -->
+<div class="pricing-wrap" id="preise">
+  <section class="section">
+    <div class="section-header reveal">
+      <span class="label">Transparente Preise</span>
+      <h2 class="section-title">Du weißt vorher,<br>was es kostet.</h2>
+      <p class="section-desc">Persönlicher Kostenvoranschlag inklusive – keine Überraschungen an der Kasse. Alle Preise inkl. MwSt.</p>
+    </div>
+    <div class="tab-row reveal" role="tablist" aria-label="Preiskategorien">
+      <button class="tab-btn active" data-target="tab-damen" role="tab" aria-selected="true">Damen</button>
+      <button class="tab-btn" data-target="tab-herren" role="tab">Herren</button>
+      <button class="tab-btn" data-target="tab-kinder" role="tab">Kinder</button>
+      <button class="tab-btn" data-target="tab-augen" role="tab">Augenservice</button>
+    </div>
+ 
+    <div class="price-panel active reveal" id="tab-damen">
+      <div class="price-grid">
+        <div class="price-row"><span class="price-name">Waschen &amp; Föhnen</span><span class="price-val">26,50 €</span></div>
+        <div class="price-row"><span class="price-name">Waschen &amp; Schneiden &amp; Föhnen</span><span class="price-val">47,00 €</span></div>
+        <div class="price-row"><span class="price-name">Farbe 2&thinsp;cm Nachwuchs</span><span class="price-val">47,00 €</span></div>
+        <div class="price-row"><span class="price-name">Farbe komplett</span><span class="price-val">nach Aufwand</span></div>
+        <div class="price-row"><span class="price-name">Strähnen Oberkopf</span><span class="price-val">ab 47,00 €</span></div>
+        <div class="price-row"><span class="price-name">Strähnen ganzer Kopf</span><span class="price-val">nach Aufwand</span></div>
+        <div class="price-row"><span class="price-name">Haarpflege</span><span class="price-val">8,50 €</span></div>
+      </div>
+      <p class="pricing-note">Alle Preise gelten für Haarlänge bis schulterlang. Ab Schulterlänge: 8,50 €–30,50 € Aufpreis. Alle Angaben ohne Gewähr.</p>
+    </div>
+ 
+    <div class="price-panel" id="tab-herren">
+      <div class="price-grid">
+        <div class="price-row"><span class="price-name">Waschen &amp; Schneiden &amp; Föhnen</span><span class="price-val">31,00 €</span></div>
+      </div>
+      <p class="pricing-note">Alle Preise inkl. MwSt. Abweichungen vorbehalten.</p>
+    </div>
+ 
+    <div class="price-panel" id="tab-kinder">
+      <div class="price-grid">
+        <div class="price-row"><span class="price-name">Schneiden &amp; Föhnen (bis 12 Jahre)</span><span class="price-val">21,00 €</span></div>
+      </div>
+      <p class="pricing-note">Gilt für Kinder bis 12 Jahre. Alle Preise inkl. MwSt.</p>
+    </div>
+ 
+    <div class="price-panel" id="tab-augen">
+      <div class="price-grid">
+        <div class="price-row"><span class="price-name">Brauen färben</span><span class="price-val">12,00 €</span></div>
+        <div class="price-row"><span class="price-name">Brauen fassonieren</span><span class="price-val">8,00 €</span></div>
+        <div class="price-row"><span class="price-name">Wimpern färben</span><span class="price-val">12,00 €</span></div>
+        <div class="price-row"><span class="price-name">Augen-Komplettservice</span><span class="price-val">29,00 €</span></div>
+      </div>
+      <p class="pricing-note">Alle Preise inkl. MwSt.</p>
+    </div>
+  </section>
+</div>
+ 
+<!-- ═══════════════ GALLERY ═══════════════ -->
+<section class="section" id="salon" style="padding-bottom: 0;">
+  <div class="section-header reveal">
+    <span class="label">Unser Salon</span>
+    <h2 class="section-title">Wo Mödling sich<br>seinen besten Look holt.</h2>
+  </div>
+</section>
+<div style="padding: 0 80px 110px; max-width: 1200px; margin: 0 auto; box-sizing: content-box;">
+  <div class="gallery-grid reveal">
+    <div class="g-item">
+      <img src="https://schulterlang.com/wp-content/uploads/2024/05/IMG_8820-scaled.jpg" alt="Salon SchulterLang Innenansicht" loading="lazy">
+    </div>
+    <div class="g-item">
+      <img src="https://schulterlang.com/wp-content/uploads/2024/05/IMG_8858-scaled.jpg" alt="Friseur Mödling Behandlung" loading="lazy">
+    </div>
+    <div class="g-item">
+      <img src="https://schulterlang.com/wp-content/uploads/2024/05/IMG_8854-scaled.jpg" alt="Haarstyling SchulterLang" loading="lazy">
+    </div>
+    <div class="g-item">
+      <img src="https://schulterlang.com/wp-content/uploads/2024/05/IMG_8847-scaled.jpg" alt="Friseur Atmosphäre" loading="lazy">
+    </div>
+    <div class="g-item">
+      <img src="https://schulterlang.com/wp-content/uploads/2024/05/IMG_8835-scaled.jpg" alt="Salon Detail" loading="lazy">
+    </div>
+  </div>
+</div>
+ 
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<div class="about-wrap">
+  <section class="section">
+    <div class="about-grid">
+      <div class="about-imgs reveal">
+        <img
+          src="https://schulterlang.com/wp-content/uploads/2025/09/IMG_8841-scaled.jpg"
+          alt="SchulterLang Salon Hauptansicht"
+          class="about-img-main"
+          loading="lazy"
+        >
+        <img
+          src="https://schulterlang.com/wp-content/uploads/2024/05/IMG_8838-scaled.jpg"
+          alt="Friseur Detail Mödling"
+          class="about-img-float"
+          loading="lazy"
+        >
+      </div>
+      <div class="about-content reveal reveal-delay-2">
+        <span class="label">Über uns</span>
+        <h2 class="section-title" style="margin-bottom: 24px;">Guter Stil muss<br>nicht teuer sein.</h2>
+        <p class="about-body">
+          Du suchst einen Friseur in Mödling, der moderne Schnitte, faire Preise und eine entspannte Atmosphäre bietet? Bei SchulterLang bekommst du genau das – unkompliziert, charmant und mit vollem Fokus auf dich.
+        </p>
+        <p class="about-body">
+          4-Sterne-Qualität zum 3-Sterne-Preis – aber mit 5 Sternen auf Google. Egal ob Haarschnitt, Coloration oder Styling, unser Team nimmt sich Zeit für deinen persönlichen Look.
+        </p>
+        <div class="check-list">
+          <div class="check-item">
+            <div class="check-icon">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1.5,6.5 5,10 10.5,2"/></svg>
+            </div>
+            <p class="check-text"><strong>Kein Termin nötig</strong> – spontane Walk-ins jederzeit willkommen</p>
+          </div>
+          <div class="check-item">
+            <div class="check-icon">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1.5,6.5 5,10 10.5,2"/></svg>
+            </div>
+            <p class="check-text"><strong>Persönlicher Kostenvoranschlag</strong> – du weißt immer vorher, was du zahlst</p>
+          </div>
+          <div class="check-item">
+            <div class="check-icon">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1.5,6.5 5,10 10.5,2"/></svg>
+            </div>
+            <p class="check-text"><strong>Zentrale Lage</strong> – Babenbergergasse 24, mit 100+ Parkplätzen in 3 min Fußweg</p>
+          </div>
+          <div class="check-item">
+            <div class="check-icon">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1.5,6.5 5,10 10.5,2"/></svg>
+            </div>
+            <p class="check-text"><strong>5 Sterne auf Google</strong> – unsere Kunden sprechen für sich</p>
+          </div>
+        </div>
+        <a href="https://www.eTermin.net/schulterlang" target="_blank" rel="noopener" class="btn btn-primary">
+          Jetzt Termin buchen
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><line x1="2" y1="7" x2="12" y2="7"/><polyline points="8.5,3 12,7 8.5,11"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+ 
+<!-- ═══════════════ BEFORE / AFTER ═══════════════ -->
+<div class="ba-section">
+  <section class="section">
+    <div class="section-header reveal" style="text-align:center; margin-bottom:52px;">
+      <span class="label" style="text-align:center; display:block;">Transformationen</span>
+      <h2 class="section-title">Vorher &amp; Nachher.</h2>
+    </div>
+    <div class="ba-grid reveal">
+      <div class="ba-item">
+        <img
+          src="https://schulterlang.com/wp-content/uploads/2025/10/Vorher-878x1024.jpg"
+          alt="Vorher – vor dem Haarschnitt bei SchulterLang"
+          loading="lazy"
+        >
+        <div class="ba-pill">Vorher</div>
+      </div>
+      <div class="ba-item">
+        <img
+          src="https://schulterlang.com/wp-content/uploads/2025/10/Nachher-768x1024.jpg"
+          alt="Nachher – nach dem Haarschnitt bei SchulterLang Mödling"
+          loading="lazy"
+        >
+        <div class="ba-pill">Nachher</div>
+      </div>
+    </div>
+  </section>
+</div>
+ 
+<!-- ═══════════════ VOUCHER ═══════════════ -->
+<div class="voucher-section" id="gutschein">
+  <section class="section" style="padding-top: 100px; padding-bottom: 100px;">
+    <div class="voucher-inner reveal">
+      <span class="voucher-emoji">🎁</span>
+      <h2 class="voucher-title">Friseur-Gutschein kaufen.</h2>
+      <p class="voucher-desc">
+        Immer eine gute Idee! Verschenke ein Wohlfühlerlebnis bei SchulterLang –
+        für Freunde, Familie oder als kleines Dankeschön. Betrag frei wählbar,
+        sofort online erhältlich und jederzeit im Salon einlösbar.
+      </p>
+      <a
+        href="https://giftcard.sumup.io/order/GZ83HFL/schulterlang-ihr-friseur-4-sterne-qualitat-zum-3-sterne-preis"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-primary"
+        style="font-size:15px; padding:16px 36px;"
+      >
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 5.5h12v10h-12z"/><path d="M1 5.5h15M8.5 5.5V2.5a2.5 2.5 0 0 0-5 0M8.5 5.5V2.5a2.5 2.5 0 0 1 5 0"/></svg>
+        Jetzt Gutschein kaufen
+      </a>
+    </div>
+  </section>
+</div>
+ 
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section class="section" id="kontakt">
+  <div class="section-header reveal">
+    <span class="label">Kontakt &amp; Öffnungszeiten</span>
+    <h2 class="section-title">Wir sind für dich<br>da in Mödling.</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="c-block">
+        <div class="c-label">Adresse</div>
+        <div class="c-val">Babenbergergasse 24<br>2340 Mödling</div>
+      </div>
+      <div class="c-block">
+        <div class="c-label">Telefon &amp; WhatsApp</div>
+        <div class="c-val">
+          <a href="tel:+436609601039">0660 960 10 39</a>
+        </div>
+      </div>
+      <div class="c-block">
+        <div class="c-label">Online Buchung</div>
+        <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="https://www.eTermin.net/schulterlang" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:13px;">Termin buchen</a>
+          <a href="https://wa.me/436609601039" target="_blank" rel="noopener" class="btn btn-outline" style="font-size:13px;">WhatsApp</a>
+        </div>
+      </div>
+      <div class="c-block">
+        <div class="c-label">Öffnungszeiten</div>
+        <div class="hours-list">
+          <div class="hours-row closed">
+            <span>Montag</span>
+            <span class="hours-time">Ruhetag</span>
+          </div>
+          <div class="hours-row open">
+            <span>Dienstag – Freitag</span>
+            <span class="hours-time">09:00 – 18:00</span>
+          </div>
+          <div class="hours-row open">
+            <span>Samstag</span>
+            <span class="hours-time">09:00 – 14:00</span>
+          </div>
+          <div class="hours-row closed">
+            <span>Sonntag</span>
+            <span class="hours-time">Ruhetag</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-frame reveal reveal-delay-2">
+      <iframe
+        title="SchulterLang Standort"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2664.14!2d16.2892!3d48.086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476d9f84bb43c985%3A0x5f6f1d32c9a1b1a0!2sBabenbergergasse+24%2C+2340+M%C3%B6dling!5e0!3m2!1sde!2sat!4v1710000000000!5m2!1sde!2sat"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo-name">SchulterLang</div>
+      <p class="footer-tagline">Dein 5-Sterne Friseur in Mödling für Damen, Herren &amp; Kinder. Mit Stil, Herz und fairen Preisen.</p>
+    </div>
+    <nav class="footer-cols" aria-label="Footer Navigation">
+      <div class="footer-col">
+        <div class="footer-col-title">Salon</div>
+        <ul>
+          <li><a href="#salon">Unser Salon</a></li>
+          <li><a href="#leistungen">Leistungen</a></li>
+          <li><a href="#preise">Preise</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Buchung</div>
+        <ul>
+          <li><a href="https://www.eTermin.net/schulterlang" target="_blank" rel="noopener">Online Termin</a></li>
+          <li><a href="tel:+436609601039">Anrufen</a></li>
+          <li><a href="https://wa.me/436609601039" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="#gutschein">Gutschein kaufen</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Mehr</div>
+        <ul>
+          <li><a href="#kontakt">Kontakt &amp; Lage</a></li>
+          <li><a href="https://schulterlang.com/colibri-wp/schulterlang-die-zukunft-der-friseure/" target="_blank" rel="noopener">Für Friseure</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 SchulterLang · Babenbergergasse 24, 2340 Mödling</span>
+    <div class="footer-legal">
+      <a href="https://schulterlang.com/impressum/" target="_blank" rel="noopener">Impressum</a>
+      <a href="https://schulterlang.com/impressum/" target="_blank" rel="noopener">Datenschutz</a>
+      <a href="https://schulterlang.com/cookie-richtlinie/" target="_blank" rel="noopener">Cookies</a>
+    </div>
+  </div>
+</footer>
+ 
+<script>
+// ── STICKY NAV ──────────────────────────────
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('stuck', window.scrollY > 50);
+window.addEventListener('scroll', onScroll, { passive: true });
+ 
+// ── MOBILE DRAWER ───────────────────────────
+const burger = document.getElementById('navBurger');
+const drawer = document.getElementById('navDrawer');
+burger.addEventListener('click', () => drawer.classList.toggle('open'));
+function closeDrawer() { drawer.classList.remove('open'); }
+ 
+// ── PRICING TABS ────────────────────────────
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.price-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    document.getElementById(btn.dataset.target).classList.add('active');
+  });
+});
+ 
+// ── SCROLL REVEAL ───────────────────────────
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => io.observe(el));
+ 
+// ── SMOOTH ANCHOR SCROLL ─────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
